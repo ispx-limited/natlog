@@ -9,7 +9,7 @@ site/
 __pycache__/
 
 # Local configuration and worktrees.
-natlog.yml
+/natlog.yml
 .env
 .worktrees/
 

@@ -1,0 +1,36 @@
+# natlog configuration for the docker compose deployment. ${NAME} is read
+# from the environment, so nothing secret is in this file.
+clickhouse:
+  url: http://clickhouse:8123
+  database: natlog
+  username: natlog
+  password: ${CLICKHOUSE_PASSWORD}
+  # Days of translation events to keep. Change it here and restart; the
+  # table's TTL follows.
+  retention_days: 90
+  audit_retention_days: 730
+
+inputs:
+  - type: syslog
+    listen: 0.0.0.0:1514
+    udp: true
+    tcp: true
+    # Leave vendors unset to try every grammar natlog knows, or name the
+    # ones your devices speak so nothing else is tried:
+    # vendors: [nfware, juniper_srx]
+
+outputs:
+  - type: clickhouse
+    batch_rows: 100000
+    flush_interval: 2s
+    spool_dir: /var/lib/natlog/spool
+    spool_max_mb: 10240
+
+api:
+  listen: 0.0.0.0:8080
+  tokens:
+    - name: operator
+      token: ${NATLOG_API_TOKEN}
+
+ops:
+  listen: 0.0.0.0:9100
