@@ -1,5 +1,7 @@
 # Deployment
 
+![Left, one machine running natlog and ClickHouse with compose; right, a natlog per site sending to one ClickHouse, with lookups answered by any natlog](../assets/images/deploying.png)
+
 ## One machine
 
 The `deploy/` directory is a complete deployment for one host: ClickHouse
@@ -80,6 +82,15 @@ point natlog at a load balancer or a `Distributed` table. The schema is
 `natlog schema`; apply it by hand with `ReplicatedMergeTree` when you want
 replication, and natlog's own `CREATE TABLE IF NOT EXISTS` will find the
 table present.
+
+## When the store is down
+
+The spool carries the events. The [architecture](architecture.md#what-happens-when-the-store-goes-away)
+page shows a measured outage: ClickHouse paused for the length of a
+million-line burst, 342 spooled batches, all replayed, nothing lost. Size
+`spool_max_mb` for the longest outage you want to survive at your event
+rate; the compressed RowBinary batch is roughly the size of the raw syslog
+it came from.
 
 ## Monitoring
 

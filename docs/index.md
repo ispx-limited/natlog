@@ -44,3 +44,9 @@ Who held this address and port at this time, with when the mapping opened and cl
 </div>
 
 </div>
+
+## How it fits together
+
+![CGNAT devices send syslog to natlog, which inserts into ClickHouse and answers audited lookups](assets/images/where-natlog-sits.png)
+
+One binary, one store, one API. The [architecture](guides/architecture.md) page opens the binary up.

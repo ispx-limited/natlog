@@ -12,6 +12,8 @@ for: which subscriber held this public address and port at this time.
 One static binary with one listener, one store and one API. No message
 queue, no third-party collector, no per-vendor code.
 
+![CGNAT devices send syslog to natlog, which inserts into ClickHouse and answers audited lookups for abuse desks and legal teams](docs/assets/images/where-natlog-sits.png)
+
 ## What it does
 
 - Receives syslog over UDP and TCP (RFC 3164 and RFC 5424, newline and
