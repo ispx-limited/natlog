@@ -47,6 +47,8 @@ The answer:
 }
 ```
 
+![The nat_events table with the rows one lookup reads shaded, the query beside it, and a timeline replaying those rows to show which mapping is open at the asked time](../assets/images/storage-and-lookup.png)
+
 `holders` is computed by replaying `events` in time order: a create or
 update opens a mapping, a delete closes it, and whatever is open at `at`
 is a holder. `since` is the create; `until` is the delete when one was seen

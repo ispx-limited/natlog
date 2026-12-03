@@ -37,7 +37,9 @@ ORDER BY (external, external_port, time)
 TTL toDateTime(time) + toIntervalDay(90)
 ```
 
-`natlog schema` prints it with the configured retention.
+`natlog schema` prints it with the configured retention. The
+[lookups](lookups.md) page shows the rows one lookup reads and how they are
+replayed.
 
 ## Measured size
 

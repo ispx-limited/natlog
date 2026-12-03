@@ -35,6 +35,14 @@ Each line is printed as the event it became, or as `unmatched` or `error`
 with the reason. The exit status is non-zero when any line was missed, so
 a sample log in CI proves a grammar. `-grammars-dir` tries your own files.
 
+## What a grammar does
+
+![One NFWare syslog datagram through header parsing, the nfware grammar's prefilter and rules, value mapping and validation, becoming a port block create event](../assets/images/line-to-event.png)
+
+Every step is data an operator can see: the header fields, the rule that
+fired, the captures, the mapped action. The grammar file declares steps 3
+and 4; the rest is the same for every vendor.
+
 ## Writing a grammar
 
 ```yaml

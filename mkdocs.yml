@@ -48,6 +48,7 @@ nav:
   - Home: index.md
   - Guides:
       - Quickstart: guides/quickstart.md
+      - Architecture: guides/architecture.md
       - Configuration: guides/configuration.md
       - Vendors and grammars: guides/vendors.md
       - Lookups: guides/lookups.md
