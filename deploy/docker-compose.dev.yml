@@ -1,0 +1,19 @@
+# A ClickHouse for developing natlog on this machine. Not for production:
+# the password is in this file and the port is open on localhost only.
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    environment:
+      CLICKHOUSE_USER: natlog
+      CLICKHOUSE_PASSWORD: natlog-dev
+    ports:
+      - "127.0.0.1:${NATLOG_DEV_CH_PORT:-8123}:8123"
+    volumes:
+      - ./clickhouse/natlog.xml:/etc/clickhouse-server/config.d/natlog.xml:ro
+    ulimits:
+      nofile: 262144
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

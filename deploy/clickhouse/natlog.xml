@@ -1,0 +1,32 @@
+<!-- ClickHouse settings for a natlog deployment. System logs are heavy
+     writers on a busy server; only the two an operator reads are kept,
+     for a week. Memory is held to a share of RAM so natlog and the
+     operating system keep theirs. -->
+<clickhouse>
+    <max_server_memory_usage_to_ram_ratio>0.7</max_server_memory_usage_to_ram_ratio>
+    <mark_cache_size>1073741824</mark_cache_size>
+
+    <query_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+    </query_log>
+    <part_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+    </part_log>
+
+    <text_log remove="1"/>
+    <trace_log remove="1"/>
+    <metric_log remove="1"/>
+    <asynchronous_metric_log remove="1"/>
+    <processors_profile_log remove="1"/>
+    <query_thread_log remove="1"/>
+    <query_views_log remove="1"/>
+    <opentelemetry_span_log remove="1"/>
+    <session_log remove="1"/>
+    <zookeeper_log remove="1"/>
+    <error_log remove="1"/>
+    <blob_storage_log remove="1"/>
+    <backup_log remove="1"/>
+    <s3queue_log remove="1"/>
+    <query_metric_log remove="1"/>
+    <latency_log remove="1"/>
+</clickhouse>

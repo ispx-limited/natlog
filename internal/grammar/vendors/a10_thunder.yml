@@ -1,0 +1,26 @@
+# A10 Thunder CGN, the default ASCII syslog format. NAT-<PROTO>-<X> where
+# X is C (created), D (deleted), B (batch, a port block) or U (updated). A
+# session line carries the forward and reverse flows; a port line carries
+# the mapping and the destination it was first used for. Fixed-NAT logs
+# its port ranges once, as FIXED-NAT-PORTS.
+vendor: a10_thunder
+description: A10 Thunder CGN syslog, ASCII format
+# "NAT-TCP-C:" is read as the program tag by syslog receivers; put it back.
+program_in_message: true
+values:
+  action:
+    C: create
+    D: delete
+    B: create
+    U: update
+rules:
+  - kind: session
+    when: "<->"
+    regex: '^NAT-(?P<protocol>[A-Z0-9]+)-(?P<action>[CDBU]): (?P<subscriber>[0-9.]+):(?P<subscriber_port>\d+)<->(?P<dest>[0-9.]+):(?P<dest_port>\d+), ?(?P<external>[0-9.]+):(?P<external_port>\d+)<-->[0-9.]+:\d+$'
+  - kind: port
+    when: "<-->"
+    regex: '^NAT-(?P<protocol>[A-Z0-9]+)-(?P<action>[CDBU]): (?P<subscriber>[0-9.]+):(?P<subscriber_port>\d+)<-->(?P<external>[0-9.]+):(?P<external_port>\d+) to [0-9.]+:\d+$'
+  - kind: port_block
+    when: "FIXED-NAT-PORTS"
+    action: create
+    regex: '^FIXED-NAT-PORTS (?P<subscriber>[0-9.]+)->(?P<external>[0-9.]+):(?P<external_port>\d+)-(?P<external_port_end>\d+)$'

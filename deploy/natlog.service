@@ -1,0 +1,24 @@
+[Unit]
+Description=natlog CGNAT translation log collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=natlog
+Group=natlog
+ExecStart=/usr/local/bin/natlog run -config /etc/natlog/natlog.yml
+EnvironmentFile=-/etc/natlog/natlog.env
+Restart=always
+RestartSec=2
+StateDirectory=natlog
+LimitNOFILE=65536
+# Binding 514 needs this; the default 1514 does not.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/natlog
+
+[Install]
+WantedBy=multi-user.target

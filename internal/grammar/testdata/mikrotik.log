@@ -1,0 +1,2 @@
+srcnat: in:bridge out:ether1, connection-state:new src-mac aa:bb:cc:dd:ee:ff, proto TCP (SYN), 100.64.7.10:49326->198.51.100.8:443, NAT (100.64.7.10:49326->203.0.113.70:49326)->198.51.100.8:443, len 52
+srcnat: in:bridge out:ether1, connection-state:new src-mac aa:bb:cc:dd:ee:ff, proto UDP, 100.64.7.11:5353->198.51.100.9:53, NAT (100.64.7.11:5353->203.0.113.70:5353)->198.51.100.9:53, len 60

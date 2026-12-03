@@ -1,0 +1,16 @@
+# Juniper MX with MS-MPC or MS-MIC service cards: the port block messages
+# from the services PIC, "ASP_NAT_PORT_BLOCK_<X>: internal -> external:low-high
+# 0x<time>". The trailing hexadecimal word is the allocation time as an
+# epoch and is used as the event time.
+vendor: juniper_mx_ms
+description: Juniper MX MS-MPC and MS-MIC port block syslog (ASP_NAT_PORT_BLOCK)
+match: "ASP_NAT_PORT_BLOCK_"
+values:
+  action:
+    ALLOC: create
+    ACTIVE: update
+    RELEASE: delete
+rules:
+  - kind: port_block
+    time_format: epoch_hex
+    regex: 'ASP_NAT_PORT_BLOCK_(?P<action>ALLOC|ACTIVE|RELEASE): (?P<subscriber>[0-9.]+) -> (?P<external>[0-9.]+):(?P<external_port>\d+)-(?P<external_port_end>\d+) 0x(?P<time>[0-9a-fA-F]+)$'

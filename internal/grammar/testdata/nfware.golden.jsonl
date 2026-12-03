@@ -1,0 +1,8 @@
+{"Kind":"session","Action":"create","VRF":"0","Protocol":6,"Subscriber":"100.64.10.20","SubscriberPort":57938,"External":"203.0.113.17","ExternalPort":28475,"Dest":"198.51.100.206","DestPort":443}
+{"Kind":"session","Action":"delete","VRF":"0","Protocol":6,"Subscriber":"100.64.10.20","SubscriberPort":57938,"External":"203.0.113.17","ExternalPort":28475,"Dest":"198.51.100.206","DestPort":443}
+{"Kind":"port","Action":"create","VRF":"0","Protocol":17,"Subscriber":"100.64.10.21","SubscriberPort":5060,"External":"203.0.113.17","ExternalPort":1052}
+{"Kind":"port","Action":"delete","VRF":"0","Protocol":17,"Subscriber":"100.64.10.21","SubscriberPort":5060,"External":"203.0.113.17","ExternalPort":1052}
+{"Kind":"port_block","Action":"create","VRF":"0","Protocol":0,"Subscriber":"100.64.10.22","External":"203.0.113.18","ExternalPort":1024,"ExternalPortEnd":2047}
+{"Kind":"port_block","Action":"delete","VRF":"0","Protocol":0,"Subscriber":"100.64.10.22","External":"203.0.113.18","ExternalPort":1024,"ExternalPortEnd":2047}
+{"Kind":"address","Action":"create","VRF":"2","Protocol":0,"Subscriber":"100.64.10.23","External":"203.0.113.19"}
+{"Kind":"address","Action":"delete","VRF":"2","Protocol":0,"Subscriber":"100.64.10.23","External":"203.0.113.19"}

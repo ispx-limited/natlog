@@ -1,0 +1,10 @@
+# MikroTik RouterOS: a srcnat rule with log=yes writes one line per new
+# connection, with the original flow and the translation in a NAT (...)
+# group. RouterOS logs the creation only, so every event is a create.
+vendor: mikrotik
+description: MikroTik RouterOS srcnat rule logging
+match: "NAT ("
+rules:
+  - kind: session
+    action: create
+    regex: 'proto (?P<protocol>[A-Za-z0-9]+)(?: \([^)]*\))?, (?P<subscriber>[0-9.]+):(?P<subscriber_port>\d+)->(?P<dest>[0-9.]+):(?P<dest_port>\d+), NAT \([0-9.]+:\d+->(?P<external>[0-9.]+):(?P<external_port>\d+)\)->[0-9.]+:\d+, len \d+$'

@@ -1,0 +1,4 @@
+NEW CONN: fwd proto 6 100.64.6.10:4241 -> 198.51.100.1:33815, back proto 6 198.51.100.1:33815 --> 203.0.113.60:10752
+DESTROY CONN: fwd proto 6 100.64.6.10:4241 -> 198.51.100.1:33815, back proto 6 198.51.100.1:33815 -> 203.0.113.60:10752
+USER 100.64.6.11 (matching rule 1): NEW BLOCK (pool "mypool", ip public 203.0.113.61, proto 6, port 1 - 512)
+USER 100.64.6.11 (matching rule 1): DESTROY BLOCK (pool "mypool", ip public 203.0.113.61, proto 6, port 1 - 512)

@@ -1,0 +1,49 @@
+# natlog beside ClickHouse on one machine. Copy .env.example to .env, set
+# the two secrets, and `docker compose up -d`. Syslog arrives on 1514, the
+# lookup API is on 8080 and the ops endpoints on 9100, all on localhost
+# except syslog; publish them differently when the collector is on a
+# different host from the people who ask it questions.
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?set CLICKHOUSE_PASSWORD in .env}
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./clickhouse/natlog.xml:/etc/clickhouse-server/config.d/natlog.xml:ro
+      - ./clickhouse/users.xml:/etc/clickhouse-server/users.d/natlog.xml:ro
+    ulimits:
+      nofile: 262144
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging:
+      driver: local
+
+  natlog:
+    image: ghcr.io/ispx-limited/natlog:${NATLOG_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    environment:
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      NATLOG_API_TOKEN: ${NATLOG_API_TOKEN:?set NATLOG_API_TOKEN in .env}
+    volumes:
+      - ./natlog.yml:/etc/natlog/natlog.yml:ro
+      - natlog-spool:/var/lib/natlog/spool
+    ports:
+      - "1514:1514/udp"
+      - "1514:1514/tcp"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9100:9100"
+    command: ["run", "-config", "/etc/natlog/natlog.yml"]
+    logging:
+      driver: local
+
+volumes:
+  clickhouse-data:
+  natlog-spool:

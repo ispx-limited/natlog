@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72" role="img" aria-label="natlog">
+  <title>natlog</title>
+  <rect x="4" y="12" width="48" height="48" rx="10" fill="#E53935"/>
+  <path d="M16 46 V26 h6 l10 12 V26 h6 v20 h-6 L22 34 v12 z" fill="#FFFFFF"/>
+  <text x="66" y="50" font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="600" fill="#111111" letter-spacing="-1">natlog</text>
+  <text x="196" y="50" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#6B7280">by ispx</text>
+</svg>

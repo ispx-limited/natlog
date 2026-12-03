@@ -1,0 +1,5 @@
+{"Kind":"session","Action":"create","Protocol":6,"Subscriber":"100.64.3.10","SubscriberPort":46776,"External":"203.0.113.172","ExternalPort":53328,"Dest":"198.51.100.162","DestPort":80}
+{"Kind":"session","Action":"delete","Protocol":6,"Subscriber":"100.64.3.10","SubscriberPort":46776,"External":"203.0.113.172","ExternalPort":53328,"Dest":"198.51.100.162","DestPort":80}
+{"Kind":"port_block","Action":"create","Time":"2022-04-04T14:45:38Z","Protocol":0,"Subscriber":"100.64.3.11","External":"203.0.113.172","ExternalPort":48640,"ExternalPortEnd":48895}
+{"Kind":"port_block","Action":"update","Time":"2022-04-04T14:45:38Z","Protocol":0,"Subscriber":"100.64.3.11","External":"203.0.113.172","ExternalPort":48640,"ExternalPortEnd":48895}
+{"Kind":"port_block","Action":"delete","Time":"2022-04-04T15:20:39Z","Protocol":0,"Subscriber":"100.64.3.11","External":"203.0.113.172","ExternalPort":48640,"ExternalPortEnd":48895}

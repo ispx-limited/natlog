@@ -1,0 +1,8 @@
+{"Kind":"port","Action":"create","Protocol":6,"Subscriber":"100.64.2.10","SubscriberPort":40100,"External":"203.0.113.20","ExternalPort":1601}
+{"Kind":"port","Action":"delete","Protocol":6,"Subscriber":"100.64.2.10","SubscriberPort":40100,"External":"203.0.113.20","ExternalPort":1601}
+{"Kind":"session","Action":"create","Protocol":17,"Subscriber":"100.64.2.11","SubscriberPort":5060,"External":"203.0.113.20","ExternalPort":1602,"Dest":"198.51.100.7","DestPort":5060}
+{"Kind":"session","Action":"delete","Protocol":17,"Subscriber":"100.64.2.11","SubscriberPort":5060,"External":"203.0.113.20","ExternalPort":1602,"Dest":"198.51.100.7","DestPort":5060}
+{"Kind":"port_block","Action":"create","Protocol":6,"Subscriber":"100.64.2.12","External":"203.0.113.21","ExternalPort":2048,"ExternalPortEnd":2303}
+{"Kind":"port_block","Action":"delete","Protocol":6,"Subscriber":"100.64.2.12","External":"203.0.113.21","ExternalPort":2048,"ExternalPortEnd":2303}
+{"Kind":"port","Action":"create","Protocol":17,"Subscriber":"100.64.2.13","SubscriberPort":40200,"External":"203.0.113.20","ExternalPort":1603}
+{"Kind":"port","Action":"delete","Protocol":17,"Subscriber":"100.64.2.13","SubscriberPort":40200,"External":"203.0.113.20","ExternalPort":1603}

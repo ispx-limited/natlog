@@ -1,0 +1,60 @@
+# Every key with its default. Copy what you change into natlog.yml; the
+# rest can be left out. ${NAME} is replaced from the environment and a
+# missing variable stops natlog at startup.
+
+clickhouse:
+  url: http://127.0.0.1:8123
+  database: natlog
+  username: ""
+  password: ""
+  insecure_skip_verify: false
+  timeout: 60s
+  retention_days: 90
+  audit_retention_days: 730
+
+# Extra or replacement vendor grammars, one .yml per vendor.
+# grammars_dir: /etc/natlog/vendors
+
+inputs:
+  - type: syslog
+    listen: 0.0.0.0:1514
+    udp: true
+    tcp: true
+    readers: 2
+    # vendors: [nfware]
+
+outputs:
+  - type: clickhouse
+    batch_rows: 100000
+    flush_interval: 2s
+    spool_dir: /var/lib/natlog/spool
+    spool_max_mb: 10240
+  # - type: webhook
+  #   url: https://example.net/natlog
+  #   headers:
+  #     Authorization: Bearer ${WEBHOOK_TOKEN}
+  #   timeout: 10s
+  #   batch_rows: 500
+  #   flush_interval: 1s
+  #   fields: [time, subscriber, external, external_port, external_port_end, kind, action]
+  #   filters:
+  #     - field: kind
+  #       in: [port_block, address]
+  #     - field: subscriber
+  #       cidr: 100.64.0.0/10
+  # - type: stdout
+
+api:
+  listen: 127.0.0.1:8080
+  tokens: []
+  #  - name: abuse-desk
+  #    token: ${NATLOG_TOKEN_ABUSE}
+  lookback: 24h
+  lookahead: 1h
+  max_rows: 10000
+
+ops:
+  listen: 127.0.0.1:9100
+
+# Events buffered in memory between parsing and the outputs.
+queue: 200000

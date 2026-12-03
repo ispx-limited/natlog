@@ -1,0 +1,65 @@
+# Juniper SRX and MX-SPC3 structured syslog: RT_FLOW session create and
+# close, and RT_NAT port block allocation (PBA) alloc, interim and release.
+# Fields arrive as key="value" inside brackets. PBA messages carry their
+# own time as a hexadecimal epoch in epoch-time-64.
+vendor: juniper_srx
+description: Juniper SRX and MX-SPC3 structured syslog (RT_FLOW, RT_NAT)
+match: "RT_"
+rules:
+  - kind: session
+    when: RT_FLOW_SESSION_CREATE
+    action: create
+    format: kv
+    fields:
+      protocol: protocol-id
+      subscriber: source-address
+      subscriber_port: source-port
+      external: nat-source-address
+      external_port: nat-source-port
+      dest: destination-address
+      dest_port: destination-port
+  - kind: session
+    when: RT_FLOW_SESSION_CLOSE
+    action: delete
+    format: kv
+    fields:
+      protocol: protocol-id
+      subscriber: source-address
+      subscriber_port: source-port
+      external: nat-source-address
+      external_port: nat-source-port
+      dest: destination-address
+      dest_port: destination-port
+  - kind: port_block
+    when: RT_SRC_NAT_PBA_ALLOC
+    action: create
+    format: kv
+    time_format: epoch_hex
+    fields:
+      subscriber: internal-ip
+      external: reflexive-ip
+      external_port: block-port-low
+      external_port_end: block-port-high
+      time: epoch-time-64
+  - kind: port_block
+    when: RT_SRC_NAT_PBA_INTERIM
+    action: update
+    format: kv
+    time_format: epoch_hex
+    fields:
+      subscriber: internal-ip
+      external: reflexive-ip
+      external_port: block-port-low
+      external_port_end: block-port-high
+      time: epoch-time-64
+  - kind: port_block
+    when: RT_SRC_NAT_PBA_RELEASE
+    action: delete
+    format: kv
+    time_format: epoch_hex
+    fields:
+      subscriber: internal-ip
+      external: reflexive-ip
+      external_port: block-port-low
+      external_port_end: block-port-high
+      time: epoch-time-64

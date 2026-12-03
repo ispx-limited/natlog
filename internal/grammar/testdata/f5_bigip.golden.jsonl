@@ -1,0 +1,5 @@
+{"Kind":"session","Action":"create","VRF":"0","Protocol":6,"Subscriber":"100.64.5.10","SubscriberPort":40000,"External":"203.0.113.50","ExternalPort":1024,"Dest":"198.51.100.1","DestPort":80}
+{"Kind":"session","Action":"delete","VRF":"0","Protocol":6,"Subscriber":"100.64.5.10","SubscriberPort":40000,"External":"203.0.113.50","ExternalPort":1024,"Dest":"198.51.100.1","DestPort":80}
+{"Kind":"session","Action":"create","VRF":"0","Protocol":17,"Subscriber":"100.64.5.11","SubscriberPort":40001,"External":"203.0.113.50","ExternalPort":1025,"Dest":"198.51.100.2","DestPort":53}
+{"Kind":"port_block","Action":"create","VRF":"0","Protocol":6,"Subscriber":"100.64.5.12","External":"203.0.113.51","ExternalPort":1024,"ExternalPortEnd":1535}
+{"Kind":"port_block","Action":"delete","VRF":"0","Protocol":6,"Subscriber":"100.64.5.12","External":"203.0.113.51","ExternalPort":1024,"ExternalPortEnd":1535}

@@ -1,0 +1,19 @@
+bin/
+dist/
+natlog
+coverage.out
+
+# The built documentation site and its virtualenv.
+site/
+.venv/
+__pycache__/
+
+# Local configuration and worktrees.
+natlog.yml
+.env
+.worktrees/
+
+# Editor and OS noise
+.idea/
+.vscode/
+.DS_Store
