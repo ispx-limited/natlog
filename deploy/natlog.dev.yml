@@ -1,0 +1,20 @@
+# Development configuration used by "make run". Listens on localhost only.
+clickhouse:
+  url: http://127.0.0.1:${NATLOG_DEV_CH_PORT}
+  username: natlog
+  password: ${CLICKHOUSE_PASSWORD}
+  retention_days: 7
+inputs:
+  - listen: 127.0.0.1:1514
+outputs:
+  - type: clickhouse
+    spool_dir: ./.spool
+    flush_interval: 1s
+  - type: stdout
+api:
+  listen: 127.0.0.1:8080
+  tokens:
+    - name: dev
+      token: ${NATLOG_API_TOKEN}
+ops:
+  listen: 127.0.0.1:9100

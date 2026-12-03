@@ -1,0 +1,21 @@
+# F5 BIG-IP CGNAT (LSN) logging in the default high-speed logging layout:
+# the event name, the subscriber address with its route domain and port,
+# the protocol number, the translated address with route domain and port,
+# then the destination for session events. Port block events (LSN_PB_ADD,
+# LSN_PB_DELETE) carry the translated port range.
+vendor: f5_bigip
+description: F5 BIG-IP CGNAT (LSN) high-speed logging
+match: "LSN_"
+values:
+  action:
+    LSN_ADD: create
+    LSN_DELETE: delete
+    LSN_INBOUND_ADD: create
+    LSN_INBOUND_DELETE: delete
+    LSN_PB_ADD: create
+    LSN_PB_DELETE: delete
+rules:
+  - kind: session
+    regex: '(?P<action>LSN_(?:INBOUND_)?(?:ADD|DELETE)) (?P<subscriber>[0-9.]+)%(?P<vrf>\d+):(?P<subscriber_port>\d+) (?P<protocol>\d+) (?P<external>[0-9.]+)%\d+:(?P<external_port>\d+) (?P<dest>[0-9.]+) (?P<dest_port>\d+)$'
+  - kind: port_block
+    regex: '(?P<action>LSN_PB_(?:ADD|DELETE)) (?P<subscriber>[0-9.]+)%(?P<vrf>\d+) (?P<protocol>\d+) (?P<external>[0-9.]+)%\d+:(?P<external_port>\d+)-(?P<external_port_end>\d+)$'

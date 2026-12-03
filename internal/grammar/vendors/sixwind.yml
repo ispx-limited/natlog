@@ -1,0 +1,20 @@
+# 6WIND Virtual Service Router CGNAT: fp-cgnat logs a session as the
+# forward flow (subscriber -> destination) and the back flow (destination
+# -> translated address), and a port block as USER ... NEW BLOCK or
+# DESTROY BLOCK with the public address and port range.
+vendor: sixwind
+description: 6WIND VSR fp-cgnat syslog
+match: " proto "
+values:
+  action:
+    NEW CONN: create
+    DESTROY CONN: delete
+    NEW BLOCK: create
+    DESTROY BLOCK: delete
+rules:
+  - kind: session
+    when: " CONN: "
+    regex: '(?P<action>NEW CONN|DESTROY CONN): fwd proto (?P<protocol>\d+) (?P<subscriber>[0-9.]+):(?P<subscriber_port>\d+) -> (?P<dest>[0-9.]+):(?P<dest_port>\d+), back proto \d+ [0-9.]+:\d+ -+> (?P<external>[0-9.]+):(?P<external_port>\d+)$'
+  - kind: port_block
+    when: " BLOCK ("
+    regex: 'USER (?P<subscriber>[0-9.]+) \(matching rule \d+\): (?P<action>NEW BLOCK|DESTROY BLOCK) \(pool "[^"]*", ip public (?P<external>[0-9.]+), proto (?P<protocol>\d+), port (?P<external_port>\d+) - (?P<external_port_end>\d+)\)$'

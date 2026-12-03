@@ -1,0 +1,2 @@
+{"Kind":"session","Action":"create","Protocol":6,"Subscriber":"100.64.7.10","SubscriberPort":49326,"External":"203.0.113.70","ExternalPort":49326,"Dest":"198.51.100.8","DestPort":443}
+{"Kind":"session","Action":"create","Protocol":17,"Subscriber":"100.64.7.11","SubscriberPort":5353,"External":"203.0.113.70","ExternalPort":5353,"Dest":"198.51.100.9","DestPort":53}

@@ -1,0 +1,20 @@
+# NFWare vCGNAT, syslog NAT logging. The documented message format is one
+# line per event: an action letter, the VRF, the protocol number for
+# port-level events, then INT (subscriber), EXT (translated) and for
+# sessions DST and direction.
+vendor: nfware
+description: NFWare vCGNAT syslog NAT logging
+match: " VRF "
+values:
+  action:
+    A: create
+    D: delete
+rules:
+  - kind: session
+    regex: '^(?P<action>[AD]) VRF (?P<vrf>\d+) (?P<protocol>\d+) INT (?P<subscriber>[0-9.]+):(?P<subscriber_port>\d+) EXT (?P<external>[0-9.]+):(?P<external_port>\d+) DST (?P<dest>[0-9.]+):(?P<dest_port>\d+) DIR (?:OUT|IN)$'
+  - kind: port
+    regex: '^(?P<action>[AD]) VRF (?P<vrf>\d+) (?P<protocol>\d+) INT (?P<subscriber>[0-9.]+):(?P<subscriber_port>\d+) EXT (?P<external>[0-9.]+):(?P<external_port>\d+)$'
+  - kind: port_block
+    regex: '^(?P<action>[AD]) VRF (?P<vrf>\d+) INT (?P<subscriber>[0-9.]+) EXT (?P<external>[0-9.]+):(?P<external_port>\d+)-(?P<external_port_end>\d+)$'
+  - kind: address
+    regex: '^(?P<action>[AD]) VRF (?P<vrf>\d+) INT (?P<subscriber>[0-9.]+) EXT (?P<external>[0-9.]+)$'

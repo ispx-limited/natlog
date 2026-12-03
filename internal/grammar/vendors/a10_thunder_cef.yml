@@ -1,0 +1,73 @@
+# A10 Thunder CGN logging in CEF. The event name in the CEF header says
+# what happened; the extension carries the addresses in the ArcSight
+# field names, with the last port of a batch in cn3. The syslog receiver
+# takes "CEF:" as the program tag, so the text usually starts at the
+# version: match on the vendor field instead.
+vendor: a10_thunder_cef
+description: A10 Thunder CGN syslog, CEF format
+match: "|A10|"
+rules:
+  - kind: port
+    when: "|Nat Port Allocated|"
+    action: create
+    format: cef
+    fields:
+      protocol: proto
+      subscriber: src
+      subscriber_port: spt
+      external: sourceTranslatedAddress
+      external_port: sourceTranslatedPort
+  - kind: port
+    when: "|Nat Port Freed|"
+    action: delete
+    format: cef
+    fields:
+      protocol: proto
+      subscriber: src
+      subscriber_port: spt
+      external: sourceTranslatedAddress
+      external_port: sourceTranslatedPort
+  - kind: session
+    when: "|Nat Session Created|"
+    action: create
+    format: cef
+    fields:
+      protocol: proto
+      subscriber: src
+      subscriber_port: spt
+      external: sourceTranslatedAddress
+      external_port: sourceTranslatedPort
+      dest: dst
+      dest_port: dpt
+  - kind: session
+    when: "|Nat Session Freed|"
+    action: delete
+    format: cef
+    fields:
+      protocol: proto
+      subscriber: src
+      subscriber_port: spt
+      external: sourceTranslatedAddress
+      external_port: sourceTranslatedPort
+      dest: dst
+      dest_port: dpt
+  - kind: port_block
+    when: "|Nat Port Batch Pool Allocated|"
+    action: create
+    format: cef
+    fields:
+      protocol: proto
+      subscriber: src
+      external: sourceTranslatedAddress
+      external_port: sourceTranslatedPort
+      external_port_end: cn3
+  - kind: port_block
+    when: "|Nat Port Batch Pool Freed|"
+    action: delete
+    format: cef
+    fields:
+      protocol: proto
+      subscriber: src
+      external: sourceTranslatedAddress
+      external_port: sourceTranslatedPort
+      external_port_end: cn3

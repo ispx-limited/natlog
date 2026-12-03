@@ -1,0 +1,8 @@
+CEF:0|A10|CFW|6.0.0-P1|CGN 100|Nat Port Allocated|5|proto=TCP src=100.64.2.10 spt=40100 sourceTranslatedAddress=203.0.113.20 sourceTranslatedPort=1601
+CEF:0|A10|CFW|6.0.0-P1|CGN 101|Nat Port Freed|5|proto=TCP src=100.64.2.10 spt=40100 sourceTranslatedAddress=203.0.113.20 sourceTranslatedPort=1601
+CEF:0|A10|CFW|6.0.0-P1|CGN 102|Nat Session Created|5|proto=UDP src=100.64.2.11 spt=5060 dst=198.51.100.7 dpt=5060 sourceTranslatedAddress=203.0.113.20 sourceTranslatedPort=1602
+CEF:0|A10|CFW|6.0.0-P1|CGN 103|Nat Session Freed|5|proto=UDP src=100.64.2.11 spt=5060 dst=198.51.100.7 dpt=5060 sourceTranslatedAddress=203.0.113.20 sourceTranslatedPort=1602
+CEF:0|A10|CFW|6.0.0-P1|CGN 106|Nat Port Batch Pool Allocated|5|proto=TCP src=100.64.2.12 sourceTranslatedAddress=203.0.113.21 sourceTranslatedPort=2048 cn3=2303 cn3Label=Last Nat Port
+CEF:0|A10|CFW|6.0.0-P1|CGN 107|Nat Port Batch Pool Freed|5|proto=TCP src=100.64.2.12 sourceTranslatedAddress=203.0.113.21 sourceTranslatedPort=2048 cn3=2303 cn3Label=Last Nat Port
+CEF:0|A10|CFW|6.0.0-P1|CGN 100|Nat Port Allocated|5|proto=UDP src=100.64.2.13 spt=40200 sourceTranslatedAddress=203.0.113.20 sourceTranslatedPort=1603
+0|A10|CFW|6.0.0-P1|CGN 101|Nat Port Freed|5|proto=UDP src=100.64.2.13 spt=40200 sourceTranslatedAddress=203.0.113.20 sourceTranslatedPort=1603
