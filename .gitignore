@@ -1,6 +1,6 @@
 bin/
 dist/
-natlog
+/natlog
 coverage.out
 
 # The built documentation site and its virtualenv.
