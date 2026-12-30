@@ -6,5 +6,7 @@
   },
   "assets": {
     "directory": "./site"
-  }
+  },
+  // Cloudflare builds a branch with `wrangler preview`, which fails without this block. It may be empty.
+  "previews": {}
 }
